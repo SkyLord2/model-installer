@@ -359,7 +359,7 @@ pub fn resolve_target_dir_path(raw: Option<&str>) -> Result<PathBuf> {
     let home_dir = home::home_dir().ok_or_else(|| {
         ModelInstallerError::InvalidConfig("无法解析当前用户 home 目录".to_string())
     })?;
-    Ok(home_dir.join("ai-client"))
+    Ok(home_dir.join(".ai-client/models"))
 }
 
 fn join_url(base: &str, suffix: &str) -> String {
